@@ -2,13 +2,19 @@
 
 import axios from 'axios'
 
-// ✅ Base URL of your backend server
-// During local development:
-export const API_BASE = 'http://localhost:3000'
+// ✅ Automatically switch base URL based on environment
+const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
 
-// ✅ For production (when deployed), uncomment the line below and replace with your deployed backend URL:
-// export const API_BASE = 'https://your-backend-url.onrender.com'
+// Local development backend
+const LOCAL_API = 'http://localhost:3000'
 
+// ✅ When you deploy your backend (e.g., on Render), replace below with its live URL
+const PROD_API = 'https://your-backend-service.onrender.com'  // ← change this after backend deploy
+
+// Use correct base depending on where app runs
+export const API_BASE = isLocal ? LOCAL_API : PROD_API
+
+// Axios instance
 export const api = axios.create({
   baseURL: API_BASE,
   headers: {
